@@ -11,8 +11,6 @@ LINKED_CARD = "**** **** **** 1234"
 
 
 class WalletScreen(BaseScreen):
-    """«Просмотр и пополнение кошелька» (сценарий 11)."""
-
     def __init__(self, on_back: Callable[[], None], on_top_up: Callable[[], None]):
         super().__init__(on_back)
 
@@ -48,5 +46,5 @@ class WalletScreen(BaseScreen):
     def __add_wallet(self) -> None:
         QMessageBox.information(
             self, "Кошелёк",
-            "Добавление кошелька не реализовано: по модели у пользователя ровно один кошелёк."
+            "У пользователя ровно один кошелек."
         )

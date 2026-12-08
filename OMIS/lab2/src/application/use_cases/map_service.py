@@ -18,6 +18,10 @@ class MapService:
         self.__parking_repo = parking_repo
         self.__map_object_repo = map_object_repo
 
+    def map_start_point(self, user_id: int) -> Location:
+        return start_point(get_user_or_raise(self.__user_repo, user_id))
+
+
     def nearest_spaces(self, user_id: int, amount: int = 5) -> list[ParkingSpace]:
         point = start_point(get_user_or_raise(self.__user_repo, user_id))
         spaces = sorted(
@@ -38,5 +42,3 @@ class MapService:
     def all_spaces(self) -> list[ParkingSpace]:
         return self.__parking_repo.get_all()
 
-    def start_point(self, user_id: int) -> Location:
-        return start_point(get_user_or_raise(self.__user_repo, user_id))

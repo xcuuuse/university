@@ -28,8 +28,6 @@ int main() {
 #endif
     try {
         string file = "../base.txt";
-        getline(cin, file);
-
         Task t;
         ParserError err;
         if (!parse(file, t, err)) {
@@ -51,7 +49,6 @@ int main() {
         }
         return 0;
     } catch (const exception& e) {
-        // Непредвиденные ошибки стандартной библиотеки (нехватка памяти и т.п.)
         cout << "Непредвиденная ошибка: " << e.what() << endl;
         return 2;
     }

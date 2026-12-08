@@ -26,13 +26,12 @@
 using namespace std;
 
 namespace {
-    typedef vector<pair<int, string>> Block;  // строки одной таблицы: <номер строки, текст>
+    typedef vector<pair<int, string>> Block;
 
     const string NAME = "[A-Za-z][A-Za-z0-9]*", DEG = "(1(\\.0+)?|0(\\.[0-9]+)?)";
     const regex NAME_RE("^" + NAME + "$"), NAMES_RE("^" + NAME + "( +" + NAME + ")*$"),
         DEGS_RE("^" + DEG + "( +" + DEG + ")*$");
 
-    // Записывает ошибку и возвращает false
     bool fail(ParserError& err, int line, const string& message) {
         err = {line, message};
         return false;
@@ -72,7 +71,6 @@ namespace {
         return true;
     }
 
-    // Заполняет задачу по паре таблиц (следствие, правило) с проверкой согласованности размеров
     bool fill(Task& t, const Block& cons, const Block& rule, ParserError& err) {
         if (cons.size() != 2) {
             return fail(err, cons[0].first, "таблица следствия должна состоять из двух строк");
@@ -151,8 +149,6 @@ bool parse(const string& file, Task& t, ParserError& err) {
         return false;
     }
 
-    // Пробуем оба порядка: "следствие, правило" и "правило, следствие".
-    // Если не подошёл ни один, сообщаем ошибку того порядка, в котором следствие состоит из двух строк
     ParserError errs[2];
     for (int k = 0; k < 2; k++) {
         if (fill(t, blocks[k], blocks[1 - k], errs[k])) {

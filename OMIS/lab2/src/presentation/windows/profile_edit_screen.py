@@ -23,5 +23,5 @@ class ProfileEditScreen(BaseScreen):
     def __upload_photo(self) -> None:
         QMessageBox.information(
             self, "Фото профиля",
-            "Загрузка фото не реализована: фото профиля отсутствует в объектной модели."
+            "Загрузка фото не реализована"
         )
